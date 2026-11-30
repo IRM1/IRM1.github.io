@@ -407,6 +407,23 @@ section h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 1rem; }
 .stat .num.cyan { color: var(--cyan); }
 .stat .num.red { color: var(--red); }
 
+/* Stats row under the hero intro */
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 2.2rem;
+  border-top: 1px solid var(--border);
+}
+.hero-stats .stat { padding: 1rem 1rem 0 0; }
+.hero-stats .stat + .stat { padding-left: 1rem; border-left: 1px solid var(--border); }
+.hero-stats .stat .num { font-size: 1.9rem; }
+.hero-stats .stat .label { font-size: 0.8rem; }
+
+/* About as text only, two columns on wide screens */
+.bento.solo { grid-template-columns: 1fr; }
+.bento.solo .about-text { grid-column: auto; grid-row: auto; columns: 2; column-gap: 2.5rem; }
+.bento.solo .about-text p { break-inside: avoid; }
+
 @media (max-width: 880px) {
   .bento { grid-template-columns: 1fr 1fr; }
   .bento .about-text { grid-column: span 2; grid-row: auto; }
@@ -749,4 +766,7 @@ tbody tr:hover { background: var(--surface-2); }
   .title-block span { padding: 0.45rem 0.55rem; }
   .title-block span:last-child { display: none; }
   .bento .stat .num { font-size: 2rem; }
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-stats .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+  .bento.solo .about-text { columns: 1; }
 }
