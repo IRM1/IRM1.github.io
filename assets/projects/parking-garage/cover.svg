@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Parking barrier gate with a car, a 3 of 5 counter display and enter, exit, full lights">
+  <defs>
+    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/></pattern>
+  </defs>
+  <rect width="640" height="400" fill="#0c1322"/>
+  <rect width="640" height="400" fill="url(#g)"/>
+
+  <!-- ground -->
+  <line x1="40" y1="292" x2="600" y2="292" stroke="#2a3650" stroke-width="2"/>
+  <line x1="60" y1="316" x2="380" y2="316" stroke="#c9d2e3" stroke-width="2" stroke-dasharray="14 10" opacity="0.3"/>
+
+  <!-- gate post and raised arm -->
+  <rect x="86" y="200" width="36" height="92" rx="4" fill="#141d30" stroke="#3a4766" stroke-width="2"/>
+  <circle cx="104" cy="214" r="7" fill="#3a4766"/>
+  <g transform="rotate(-62 104 214)">
+    <rect x="104" y="207" width="230" height="14" rx="4" fill="#141d30" stroke="#3a4766" stroke-width="2"/>
+    <rect x="150" y="208" width="26" height="12" fill="#f87171" opacity="0.8"/>
+    <rect x="202" y="208" width="26" height="12" fill="#f87171" opacity="0.8"/>
+    <rect x="254" y="208" width="26" height="12" fill="#f87171" opacity="0.8"/>
+  </g>
+
+  <!-- car passing through -->
+  <g fill="#141d30" stroke="#94a0b8" stroke-width="2">
+    <path d="M176 270v-22l22-30h96l30 30h26v22z" stroke-linejoin="round"/>
+    <path d="M206 246l14-20h34v20zM266 226h22l20 20h-42z" fill="#1f2a40" stroke="#3a4766"/>
+    <circle cx="216" cy="272" r="17" fill="#0c1322"/>
+    <circle cx="312" cy="272" r="17" fill="#0c1322"/>
+  </g>
+  <path d="M362 252h34m-10-8 10 8-10 8" fill="none" stroke="#34d399" stroke-width="2"/>
+
+  <!-- counter display -->
+  <rect x="436" y="60" width="164" height="104" rx="10" fill="#141d30" stroke="#3a4766" stroke-width="2"/>
+  <g font-family="ui-monospace, Menlo, monospace" fill="#94a0b8">
+    <text x="454" y="86" font-size="12">CARS / CAPACITY</text>
+    <text x="454" y="140" font-size="44" fill="#ffb627">3</text>
+    <text x="490" y="140" font-size="44" fill="#3a4766">/</text>
+    <text x="526" y="140" font-size="44" fill="#c9d2e3">5</text>
+  </g>
+
+  <!-- capacity bar: 3 of 5 -->
+  <g>
+    <rect x="436" y="182" width="28" height="14" rx="3" fill="#ffb627"/>
+    <rect x="470" y="182" width="28" height="14" rx="3" fill="#ffb627"/>
+    <rect x="504" y="182" width="28" height="14" rx="3" fill="#ffb627"/>
+    <rect x="538" y="182" width="28" height="14" rx="3" fill="#1f2a40" stroke="#3a4766"/>
+    <rect x="572" y="182" width="28" height="14" rx="3" fill="#1f2a40" stroke="#3a4766"/>
+  </g>
+
+  <!-- pilot lights -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#94a0b8" text-anchor="middle">
+    <circle cx="460" cy="246" r="16" fill="#34d399"/>
+    <circle cx="518" cy="246" r="16" fill="#1f2a40" stroke="#3a4766" stroke-width="2"/>
+    <circle cx="576" cy="246" r="16" fill="#1f2a40" stroke="#3a4766" stroke-width="2"/>
+    <text x="460" y="282">ENTER</text>
+    <text x="518" y="282">EXIT</text>
+    <text x="576" y="282">FULL</text>
+  </g>
+
+  <!-- CTU / CTD caption -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#94a0b8">
+    <text x="436" y="350">CTU +1  ·  CTD −1</text>
+  </g>
+</svg>

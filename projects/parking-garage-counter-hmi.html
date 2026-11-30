@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parking Garage Counter with HMI | Muhammad Islam Riaz</title>
+  <meta name="description" content="Parking garage car counter on an Allen-Bradley CompactLogix PLC using CTU/CTD with limit logic, plus a FactoryTalk View HMI with an animated barrier gate.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="lights" aria-hidden="true"><span></span><span></span><span></span></span>Muhammad Islam Riaz</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#about">About</a><a href="../#experience">Experience</a><a href="../#skills">Skills</a><a href="../#projects">Projects</a><a class="nav-cta" href="../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="project-hero">
+    <div class="wrap">
+      <a class="back" href="../#projects">← All projects</a>
+      <h1>CompactLogix Parking Garage Counter with HMI</h1>
+      <p>A parking garage monitoring system built in Studio 5000 with a FactoryTalk View HMI, tested on a physical lab station. A count-up and count-down counter share one tag to track cars in a five-space garage, limit logic keeps the count between zero and capacity, and the HMI shows an animated barrier gate, the live car count, and enter/exit/full indicators.</p>
+      <ul class="tags"><li>Studio 5000</li><li>CompactLogix</li><li>FactoryTalk View</li><li>PanelView HMI</li><li>CTU/CTD counters</li><li>LES compare</li><li>MOV</li><li>Proximity sensor</li></ul>
+    </div>
+  </section>
+
+  <div class="wrap project-body">
+    <h2>How it works</h2>
+    <p>The garage holds five cars. The green ENTER button counts a car in, the black EXIT button counts a car out, and the red RESET button clears the count. Three pilot lights show a car entering, a car leaving, and a full garage.</p>
+    <p>One counter tag, <code>Counter1</code> (preset 5), is shared by a CTU and a CTD. The counter's own status bits drive the lights: <code>CU</code> for Enter, <code>CD</code> for Exit, and <code>DN</code> for Full.</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Limit</th><th>How it's enforced</th></tr></thead>
+        <tbody>
+          <tr><td>Upper (capacity 5)</td><td>Normally closed <code>Counter1.DN</code> on the count-up rung blocks counting once full</td></tr>
+          <tr><td>Lower (0)</td><td>LES checks <code>Counter1.ACC</code> &lt; 0, and a MOV writes 0 back into the accumulator</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>I/O map</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Device</th><th>Address</th></tr></thead>
+        <tbody>
+          <tr><td>Green ENTER button</td><td><code>Local:1:I.Data.2</code></td></tr>
+          <tr><td>Black EXIT button</td><td><code>Local:1:I.Data.3</code></td></tr>
+          <tr><td>Red RESET button</td><td><code>Local:1:I.Data.1</code></td></tr>
+          <tr><td>Proximity sensor</td><td><code>Local:1:I.Data.9</code></td></tr>
+          <tr><td>Green Enter / amber Exit / red Full light</td><td><code>Local:1:O.Data.2</code> / <code>.1</code> / <code>.0</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Logic highlights</h2>
+    <ul>
+      <li><strong>Rung 0:</strong> CTU on <code>Counter1</code> when a car enters (ENTER button, or the proximity sensor in parallel), interlocked by a normally closed <code>Counter1.DN</code>.</li>
+      <li><strong>Rung 1:</strong> CTD on <code>Counter1</code> when the EXIT button is pressed.</li>
+      <li><strong>Rung 2:</strong> LES on <code>Counter1.ACC</code> &lt; 0 feeds a MOV of 0 into the accumulator, so the count never goes negative.</li>
+      <li><strong>Rungs 3–5:</strong> Enter, Exit and Full lights from the <code>CU</code>, <code>CD</code> and <code>DN</code> bits.</li>
+      <li><strong>Rung 6:</strong> RES on <code>Counter1</code> from the red RESET button or the HMI soft reset (<code>HMI_RESET</code>).</li>
+    </ul>
+
+    <h2>HMI design</h2>
+    <p>Built in FactoryTalk View and linked to the PLC tags. The screen has a barrier gate graphic that lifts when a car enters, number displays for capacity and current cars, LOT ENTER / EXIT / FULL indicators, a CAPACITY button to update the capacity, and a RESET button that clears the counter from the screen.</p>
+
+    <h2>Debugging on hardware</h2>
+    <ol class="fix-list">
+      <li><strong>The gate graphic wouldn't move.</strong> The barrier gate was on the screen but didn't animate when ENTER was triggered. I set up the animation on the gate object and tied it to the enter tag, so the gate lifts when a car enters and drops back down afterward.</li>
+    </ol>
+
+    <h2>Testing</h2>
+    <p>On hardware with the HMI running: ENTER counts a car in, lights the Enter light and lifts the gate. EXIT counts a car out and lights the Exit light. At 5 cars the Full light and LOT FULL indicator come on and the count stops climbing. The count never drops below 0, and both RESET buttons return it to 0.</p>
+
+    <h2>Screenshots</h2>
+    <div class="gallery">
+      <figure><a href="../assets/projects/parking-garage/ladder.jpg"><img src="../assets/projects/parking-garage/ladder.jpg" alt="Ladder logic rungs 0 to 6" loading="lazy"></a><figcaption>Ladder logic: CTU/CTD on a shared counter, LES/MOV lower limit, pilot lights from CU/CD/DN, and reset.</figcaption></figure>
+      <figure><a href="../assets/projects/parking-garage/hmi-enter.jpg"><img src="../assets/projects/parking-garage/hmi-enter.jpg" alt="HMI with the gate lifted" loading="lazy"></a><figcaption>HMI: gate lifted and LOT ENTER on as a car enters.</figcaption></figure>
+      <figure><a href="../assets/projects/parking-garage/hmi-exit.jpg"><img src="../assets/projects/parking-garage/hmi-exit.jpg" alt="HMI with exit indicator on" loading="lazy"></a><figcaption>HMI: gate down and LOT EXIT on as a car leaves.</figcaption></figure>
+      <figure><a href="../assets/projects/parking-garage/hmi-full.jpg"><img src="../assets/projects/parking-garage/hmi-full.jpg" alt="HMI at full capacity" loading="lazy"></a><figcaption>HMI: 5 cars parked and LOT FULL on.</figcaption></figure>
+    </div>
+
+    <div class="project-nav">
+      <a href="../#projects">← All projects</a>
+      <a href="https://github.com/IRM1/CONTROLS/tree/main/compactlogix-parking-garage-counter-hmi">Project on GitHub →</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="wrap"><span>© 2026 Muhammad Islam Riaz</span><span><a href="../">Home</a> · <a href="https://www.linkedin.com/in/muhammad-islam-riaz/">LinkedIn</a> · <a href="https://github.com/IRM1/CONTROLS">GitHub</a></span></div></footer>
+</body>
+</html>
