@@ -12,11 +12,11 @@
   <!-- gate post and raised arm -->
   <rect x="86" y="200" width="36" height="92" rx="4" fill="#141d30" stroke="#3a4766" stroke-width="2"/>
   <circle cx="104" cy="214" r="7" fill="#3a4766"/>
-  <g transform="rotate(-62 104 214)">
-    <rect x="104" y="207" width="230" height="14" rx="4" fill="#141d30" stroke="#3a4766" stroke-width="2"/>
-    <rect x="150" y="208" width="26" height="12" fill="#f87171" opacity="0.8"/>
-    <rect x="202" y="208" width="26" height="12" fill="#f87171" opacity="0.8"/>
-    <rect x="254" y="208" width="26" height="12" fill="#f87171" opacity="0.8"/>
+  <g transform="rotate(-48 104 214)">
+    <rect x="104" y="207" width="190" height="14" rx="4" fill="#141d30" stroke="#3a4766" stroke-width="2"/>
+    <rect x="146" y="208" width="24" height="12" fill="#f87171" opacity="0.8"/>
+    <rect x="194" y="208" width="24" height="12" fill="#f87171" opacity="0.8"/>
+    <rect x="242" y="208" width="24" height="12" fill="#f87171" opacity="0.8"/>
   </g>
 
   <!-- car passing through -->

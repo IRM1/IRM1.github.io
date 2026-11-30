@@ -63,6 +63,11 @@
       <li><strong>The door closed by itself after a reversal.</strong> The direction bit still said "down", so a sensor trip now also toggles it through the one-shot rung.</li>
     </ol>
 
+    <h2>Testing</h2>
+    <div class="gallery">
+      <figure><a href="../assets/projects/garage-door/station.jpg"><img src="../assets/projects/garage-door/station.jpg" alt="Physical lab station" loading="lazy"></a><figcaption>Lab station: PLC, push buttons, pilot lights and proximity sensor, with the red light on and the door stopped.</figcaption></figure>
+    </div>
+
     <h2>Planned improvements</h2>
     <ul>
       <li>Restrict the sensor to downward travel by adding XIC <code>timer1.EN</code> in series with it, matching the state diagram.</li>
@@ -73,7 +78,6 @@
     <div class="gallery">
       <figure><a href="../assets/projects/garage-door/state-diagram.png"><img src="../assets/projects/garage-door/state-diagram.png" alt="State transition diagram" loading="lazy"></a><figcaption>State transition diagram with sensor reversal during downward travel.</figcaption></figure>
       <figure><a href="../assets/projects/garage-door/ladder.png"><img src="../assets/projects/garage-door/ladder.png" alt="Ten-rung ladder logic" loading="lazy"></a><figcaption>Ten-rung ladder logic program in Studio 5000.</figcaption></figure>
-      <figure><a href="../assets/projects/garage-door/station.jpg"><img src="../assets/projects/garage-door/station.jpg" alt="Physical lab station" loading="lazy"></a><figcaption>Lab station: PLC, push buttons, pilot lights and proximity sensor, with the red light on and the door stopped.</figcaption></figure>
     </div>
 
     <div class="project-nav">

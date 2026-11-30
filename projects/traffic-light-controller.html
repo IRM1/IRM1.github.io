@@ -78,13 +78,16 @@
     <h2>Testing</h2>
     <p>Downloaded with no errors. On hardware: Start gives 9 s of both reds, then the right side runs green, amber and all-red, and the left side follows. Stop halts the system and resets the direction. Triggering the sensor after 5 s of green switches to amber immediately.</p>
 
+    <div class="gallery">
+      <figure><a href="../assets/projects/traffic-light/station.jpg"><img src="../assets/projects/traffic-light/station.jpg" alt="Physical lab station" loading="lazy"></a><figcaption>Lab station during testing: CompactLogix PLC, push buttons, proximity sensor and the two light stacks.</figcaption></figure>
+    </div>
+
     <h2>Screenshots</h2>
     <div class="gallery">
       <figure><a href="../assets/projects/traffic-light/timing-diagram.png"><img src="../assets/projects/traffic-light/timing-diagram.png" alt="Timing diagram" loading="lazy"></a><figcaption>Timing diagram: 9 s initialization, then alternating green, amber and all-red phases for each side.</figcaption></figure>
       <figure><a href="../assets/projects/traffic-light/ladder-rungs-0-6.png"><img src="../assets/projects/traffic-light/ladder-rungs-0-6.png" alt="Ladder logic rungs 0 to 6" loading="lazy"></a><figcaption>Rungs 0–6: seal-in, the four phase timers, sensor-bit reset, and right red light.</figcaption></figure>
       <figure><a href="../assets/projects/traffic-light/ladder-rungs-7-13.png"><img src="../assets/projects/traffic-light/ladder-rungs-7-13.png" alt="Ladder logic rungs 7 to 13" loading="lazy"></a><figcaption>Rungs 7–13: left red light, one-shot and XOR direction toggle, green/amber outputs.</figcaption></figure>
       <figure><a href="../assets/projects/traffic-light/ladder-rung-14.png"><img src="../assets/projects/traffic-light/ladder-rung-14.png" alt="Ladder logic rung 14" loading="lazy"></a><figcaption>Rung 14: sensor skip using EQU/GRT compares on the green timer.</figcaption></figure>
-      <figure><a href="../assets/projects/traffic-light/station.jpg"><img src="../assets/projects/traffic-light/station.jpg" alt="Physical lab station" loading="lazy"></a><figcaption>Lab station during testing: CompactLogix PLC, push buttons, proximity sensor and the two light stacks.</figcaption></figure>
     </div>
 
     <div class="project-nav">

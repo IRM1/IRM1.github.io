@@ -57,6 +57,11 @@
     <p>The first version sealed in the motor rung with no stop conditions of its own. Pressing Stop dropped <code>system_run</code>, which reset the timer and cleared DN. The XIO DN contact went true again, and the seal-in held the motor on with nothing to turn it off.</p>
     <p class="callout"><strong>Lesson:</strong> a TON's DN bit doesn't remember that the timer finished, so a seal-in needs its own stop conditions.</p>
 
+    <h2>Testing</h2>
+    <div class="gallery">
+      <figure><a href="../assets/projects/timed-motor/station.jpg"><img src="../assets/projects/timed-motor/station.jpg" alt="Physical lab station" loading="lazy"></a><figcaption>Lab station: PLC, push buttons, E-Stop, pilot lights and DC motor, with the red light latched after the timed run.</figcaption></figure>
+    </div>
+
     <h2>Safety note</h2>
     <p>On production equipment the E-Stop is hardwired through a safety relay so it removes power independently of the PLC (NFPA 79 / ISO 13850). On this training station it is a PLC input.</p>
 
@@ -69,7 +74,6 @@
     <h2>Screenshots</h2>
     <div class="gallery">
       <figure><a href="../assets/projects/timed-motor/ladder.png"><img src="../assets/projects/timed-motor/ladder.png" alt="Four-rung ladder logic" loading="lazy"></a><figcaption>Four-rung ladder logic program in Studio 5000.</figcaption></figure>
-      <figure><a href="../assets/projects/timed-motor/station.jpg"><img src="../assets/projects/timed-motor/station.jpg" alt="Physical lab station" loading="lazy"></a><figcaption>Lab station: PLC, push buttons, E-Stop, pilot lights and DC motor, with the red light latched after the timed run.</figcaption></figure>
     </div>
 
     <div class="project-nav">

@@ -215,83 +215,28 @@
     topNode.classList.add('lit');
   }
 
-  // ---- START pushbutton: the site stays de-energized until it is pressed ----
-  var started = false, KEY = 'mir-powered';
-  var remembered = false;
-  try { remembered = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
-
-  function energize(delay) {
-    setTimeout(function () {
-      document.body.classList.add('powered');   // the page behind switches on
-      setTimeout(powerUp, reduce ? 0 : 400);    // then PAGE_LOAD closes
-      setTimeout(function () {
-        if (!reduce) fill.style.transition = head.style.transition = 'transform 1s ease';
-        powered = true; update();
-        if (!reduce) setTimeout(function () { fill.style.transition = head.style.transition = 'transform 0.12s linear'; }, 1000);
-      }, reduce ? 0 : 850);
-    }, delay);
+  // ---- Power up on load: PAGE_LOAD closes on its own, nothing is hidden ----
+  if (!location.hash) jumpToTop();
+  else {
+    // Arriving at a section (e.g. "All projects"): scroll there once layout is ready
+    var goTo = function () {
+      var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (!t) return;
+      var root = document.documentElement, prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      t.scrollIntoView();
+      root.style.scrollBehavior = prev;
+    };
+    goTo();
+    if (document.readyState === 'complete') setTimeout(goTo, 0);
+    else window.addEventListener('load', goTo);
   }
 
-  function start() {
-    if (started) return;
-    started = true;
-    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-    ['wheel', 'touchmove', 'keydown', 'click'].forEach(function (t) { window.removeEventListener(t, startFromIntent, true); });
-    if (gate) {
-      gate.classList.add('pressed');
-      gate.querySelector('.gate-status-text').textContent = 'SYSTEM RUN';
-      setTimeout(function () {
-        gate.classList.add('gone');
-        document.documentElement.classList.remove('gate-open');
-      }, reduce ? 0 : 450);
-      setTimeout(function () { if (gate.parentNode) gate.parentNode.removeChild(gate); }, reduce ? 0 : 1300);
-    }
-    energize(reduce ? 0 : (gate ? 1000 : 250));
-  }
-
-  // Any scroll intent or click also starts the system, so nobody is stuck on a dark page
-  function startFromIntent(e) {
-    if (e.type === 'keydown' && ['ArrowDown', 'PageDown', ' ', 'End', 'Enter'].indexOf(e.key) === -1) return;
-    start();
-  }
-
-  var gate = null;
-  if (remembered) {
-    if (!location.hash) jumpToTop();
-    else {
-      // Returning to a section (e.g. "All projects"): scroll there ourselves once layout is ready
-      var goTo = function () {
-        var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-        if (!t) return;
-        var root = document.documentElement, prev = root.style.scrollBehavior;
-        root.style.scrollBehavior = 'auto';
-        t.scrollIntoView();
-        root.style.scrollBehavior = prev;
-      };
-      goTo();
-      if (document.readyState === 'complete') setTimeout(goTo, 0);
-      else window.addEventListener('load', goTo);
-    }
-    started = true;
-    energize(reduce ? 0 : 1200);
-  } else {
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-    jumpToTop();
-    window.addEventListener('load', function () { if (!started) jumpToTop(); });
-    gate = el('power-gate');
-    gate.innerHTML =
-      '<div class="gate-panel">' +
-        '<span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>' +
-        '<div class="gate-status"><span class="gate-led"></span><span class="gate-status-text">SYSTEM OFF</span></div>' +
-        '<button type="button" class="start-pb" aria-label="Press start to power on the site"><span class="pb-cap"></span></button>' +
-        '<div class="legend">START</div>' +
-        '<p class="gate-hint">Press to energize, or just scroll</p>' +
-      '</div>';
-    document.body.appendChild(gate);
-    document.documentElement.classList.add('gate-open');
-    gate.querySelector('.start-pb').addEventListener('click', function (e) { e.stopPropagation(); start(); });
-    ['wheel', 'touchmove', 'keydown', 'click'].forEach(function (t) { window.addEventListener(t, startFromIntent, { capture: true, passive: true }); });
-    setTimeout(function () { gate.classList.add('ready'); }, 30);
-    try { gate.querySelector('.start-pb').focus({ preventScroll: true }); } catch (e) {}
-  }
+  document.body.classList.add('powered');
+  setTimeout(powerUp, reduce ? 0 : 500);        // PAGE_LOAD closes, SITE_ON energizes
+  setTimeout(function () {
+    if (!reduce) fill.style.transition = head.style.transition = 'transform 1s ease';
+    powered = true; update();
+    if (!reduce) setTimeout(function () { fill.style.transition = head.style.transition = 'transform 0.12s linear'; }, 1000);
+  }, reduce ? 0 : 950);
 })();
